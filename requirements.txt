@@ -1,0 +1,11 @@
+pyTelegramBotAPI
+openai
+gtts
+apscheduler
+deep-translator
+python-dotenv
+gunicorn
+requests
+fastapi
+uvicorn
+
