@@ -107,7 +107,7 @@ def handle_photo_commands(message):
                 b64_image = base64.b64encode(img_file.read()).decode('utf-8')
 
             response = client.chat.completions.create(
-                model="gpt-4o",
+                model="gpt-5.6",
                 messages=[
                     {
                         "role": "user",
@@ -149,7 +149,7 @@ def handle_photo_commands(message):
                     b64_2 = base64.b64encode(img2.read()).decode("utf-8")
 
                 response = client.chat.completions.create(
-                    model="gpt-4o",
+                    model="gpt-5.6",
                     messages=[
                         {
                             "role": "user",
@@ -164,7 +164,7 @@ def handle_photo_commands(message):
                 prompt = response.choices[0].message.content
 
                 image_response = client.images.generate(
-                    model="dall-e-3",
+                    model="gpt-image-2.5-sunburst",
                     prompt=prompt,
                     size="1024x1024",
                     quality="standard",
@@ -344,7 +344,7 @@ def generate_video(message):
     try:
         # GPT-4o asosida video uchun sahna yaratamiz
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-5.6",
             messages=[
                 {"role": "user", "content": f"'{prompt}' asosida qisqa sahna tuzib ber. Bu video AI generatoriga topshiriladi."}
             ]
@@ -481,7 +481,7 @@ def ask(message):
         return
     try:
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-5.6",
             messages=[
     {"role": "system", "content": "Siz foydalanuvchiga o‘zbek tilida, aniq, tushunarli va muloyim tarzda javob beradigan sun’iy intellektsiz."},
     {"role": "user", "content": message.text}
@@ -561,7 +561,7 @@ def combine_images(message):
         bot.send_message(message.chat.id, "🧠 Matnli tasvir yaratilmoqda, iltimos kuting...")
 
         response = client.images.generate(
-            model="dall-e-3",
+            model="gpt-image-2.5-sunburst",
             prompt=prompt,
             size="1024x1024",
             quality="standard",
@@ -627,7 +627,7 @@ def draw_image(message):
 
     try:
         response = client.images.generate(
-            model="dall-e-3",
+            model="gpt-image-2.5-sunburst",
             prompt=prompt,
             size="1024x1024",
             quality="standard",
@@ -930,7 +930,7 @@ def handle_all(message):
 
     try:
         response = client.chat.completions.create(
-            model="gpt-4o",
+            model="gpt-5.6",
             messages=[
     {"role": "system", "content": "Siz foydalanuvchiga o‘zbek tilida, aniq, tushunarli va muloyim tarzda javob beradigan sun’iy intellektsiz."},
     {"role": "user", "content": message.text}
